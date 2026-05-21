@@ -37,8 +37,17 @@ La consultoría tradicional (grandes firmas, proyectos millonarios, entregables 
 
 ```
 flow-method/                    ← Vault de Obsidian
-├── 00-manifiesto.md            ← Principios fundacionales (leer PRIMERO)
 ├── 00-intro/                   ← Introducción al método
+│   ├── Manifesto.md            ← Principios fundacionales (leer PRIMERO)
+│   ├── Introducción.md         ← Visión general y estados de madurez
+│   └── Servicios Comunes.md    ← Servicios reutilizables en FlowApps
+├── 00-conceptos/               ← Definiciones canónicas (notas Obsidian con aliases)
+│   ├── Flow.md                 ← Concepto Flow / Flujo
+│   ├── Etapa.md                ← Concepto Etapa
+│   ├── Activo.md               ← Concepto Activo
+│   ├── Plantilla.md            ← Concepto Plantilla / Template
+│   ├── FlowApp.md              ← Implementación del Flujo como aplicación
+│   └── Gestor de Prompts.md    ← (stub) gestión de prompts
 ├── 01-kit-diseño/              ← Artefactos operativos para diseñar flows
 │   ├── guia-diseño-flow.md     ← Decisiones arquitectónicas (5 pasos)
 │   ├── plantilla-flow.md       ← Template para crear un nuevo *-flow
@@ -46,12 +55,12 @@ flow-method/                    ← Vault de Obsidian
 │   └── Elementos del Flow.md   ← Plantillas, directorios, nomenclatura
 ├── 02-catalogo/
 │   └── catalogo-flows.md       ← Directorio de flows (activos, en diseño, concepto)
-├── 03-architecture/
-│   └── Stack Framework.md      ← Stack tecnológico (Temporal.ai, Agno, KDD-Engine)
-├── Flow.md                     ← Definición de Flow (nota Obsidian con aliases)
-├── Etapa.md                    ← Definición de Etapa (nota Obsidian con aliases)
+├── 03-flow-app/                ← Arquitectura de la FlowApp (en construcción)
+│   ├── Stack Framework.md      ← Stack tecnológico (Temporal.ai, Agno, KDD-Engine)
+│   └── Patrones de Diseño.md   ← Patrones compartidos entre FlowApps
 ├── Temas pendientes.md         ← Backlog de dudas y decisiones abiertas
-└── AGENTS.md                   ← Guía para agentes IA
+├── AGENTS.md                   ← Guía para agentes CLI (Codex, Claude Code)
+└── CLAUDE.md                   ← Este archivo
 ```
 
 ---
@@ -82,15 +91,16 @@ flow-method/                    ← Vault de Obsidian
 
 ### Jerarquía documental
 
-1. `00-manifiesto.md` es la fuente de verdad de los principios — no contradecirlo
-2. `01-kit-diseño/` contiene las herramientas operativas — nuevos recursos van aquí
-3. `02-catalogo/catalogo-flows.md` es el registro maestro de flows — actualizar siempre que se defina un nuevo flow
-4. `Temas pendientes.md` es el backlog — abrir ítems aquí cuando algo requiera intervención humana
+1. `00-intro/Manifesto.md` es la fuente de verdad de los principios — no contradecirlo
+2. `00-conceptos/` contiene las definiciones canónicas (Flow, Etapa, Activo...) — referenciar con wikilinks `[[Concepto]]`
+3. `01-kit-diseño/` contiene las herramientas operativas — nuevos recursos van aquí
+4. `02-catalogo/catalogo-flows.md` es el registro maestro de flows — actualizar siempre que se defina un nuevo flow
+5. `Temas pendientes.md` es el backlog — abrir ítems aquí cuando algo requiera intervención humana
 
 ### Qué NO hacer
 
 - No crear archivos fuera de la estructura `NN-` sin justificación
-- No modificar `00-manifiesto.md` sin revisión explícita del usuario
+- No modificar `00-intro/Manifesto.md` sin revisión explícita del usuario
 - No dejar archivos temporales en el vault
 - No proponer cambios sin haber leído el manifiesto y la guía de diseño
 - No mezclar contenido de instancias (datos de clientes) con el diseño del método
