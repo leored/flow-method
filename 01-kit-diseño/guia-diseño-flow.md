@@ -661,7 +661,9 @@ El humano debe:
 
 ---
 
-## 4.3 ¿Cuándo crear un script vs usar IA?
+## 4.3 ¿Script, IA, o las dos?
+
+La pregunta no siempre tiene respuesta única. Hay tres casos, y tratar el tercero como si fuera uno de los dos primeros es el origen habitual de activos que no se pueden reproducir ni auditar.
 
 ### Usar script cuando:
 - La tarea es determinista (misma entrada → misma salida)
@@ -675,16 +677,28 @@ El humano debe:
 - Necesitas adaptación al contexto
 - La creatividad añade valor
 
+### Repartir entre las dos cuando:
+- La tarea tiene una parte de criterio y una parte de cálculo o comprobación
+- El resultado debe ser reproducible pero depende de entradas cualitativas
+- Hay que verificar que lo que produjo la IA es real, no solo plausible
+
+Este tercer caso es el más frecuente en flows con entregables numéricos o referenciados, y tiene su propio patrón: [[reparto-codigo-juicio|Reparto código/juicio]] — el agente juzga, la herramienta calcula y verifica. Cuando las dos partes no ocurren en la misma acción sino en momentos distintos, aplica [[resolucion-diferida|Resolución diferida]].
+
 ### Ejemplo
 
-| Tarea | Script | IA |
-|-------|:------:|:--:|
-| Convertir MD a DOCX | ✅ | |
-| Calcular costes desde matriz | ✅ | |
-| Extraer texto de PDF | ✅ | |
-| Analizar requisitos de RFP | | ✅ |
-| Redactar propuesta técnica | | ✅ |
-| Diseñar arquitectura | | ✅ |
+| Tarea | Script | IA | Reparto |
+|-------|:------:|:--:|:-------:|
+| Convertir MD a DOCX | ✅ | | |
+| Calcular costes desde matriz | ✅ | | |
+| Extraer texto de PDF | ✅ | | |
+| Analizar requisitos de RFP | | ✅ | |
+| Redactar propuesta técnica | | ✅ | |
+| Diseñar arquitectura | | ✅ | |
+| Estimar el esfuerzo y calcular su coste | | | ✅ |
+| Valorar el encaje de una oportunidad | | | ✅ |
+| Respaldar afirmaciones con sus fuentes | | | ✅ |
+
+Fíjate en la diferencia entre la segunda fila y la séptima: con la matriz ya rellena, calcular costes es aritmética; estimar el esfuerzo que va en la matriz es criterio. La misma tarea cambia de columna según dónde pongas la frontera, y elegir bien esa frontera es de lo que trata el patrón.
 
 ---
 
@@ -803,7 +817,7 @@ Antes de implementar un flow, verifica:
 ## Automatización
 ```
 [ ] Identificado qué automatizar
-[ ] Separado IA vs scripts vs manual
+[ ] Decidido para cada tarea: script, IA, reparto de las dos, o manual
 [ ] Skills priorizados por valor/frecuencia
 ```
 
