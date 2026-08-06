@@ -24,6 +24,10 @@ La consultoría tradicional (grandes firmas, proyectos millonarios, entregables 
 | **Activo** | Artefacto que se transforma a lo largo del Flow (documento, plan, propuesta) |
 | **Agente** | Rol especializado (humano o IA) con instrucciones para un contexto |
 | **Skill** | Tarea ejecutable con pasos definidos y output concreto |
+| **Gate** | Checkpoint del Flow que detiene el avance hasta verificar condiciones |
+| **Check** | Verificación ejecutable con veredicto determinista (pass/fail) que corre en un Gate |
+| **Traza** | Registro de una acción sobre un Activo: quién, cuándo y en qué estado quedó |
+| **Agent Harness** | Conjunto de elementos (agentes, contexto, skills...) que implementan un Flow |
 
 ### Las tres A del Flow
 
@@ -41,23 +45,35 @@ flow-method/                    ← Vault de Obsidian
 │   ├── Manifesto.md            ← Principios fundacionales (leer PRIMERO)
 │   ├── Introducción.md         ← Visión general y estados de madurez
 │   └── Servicios Comunes.md    ← Servicios reutilizables en FlowApps
-├── 00-conceptos/               ← Definiciones canónicas (notas Obsidian con aliases)
-│   ├── Flow.md                 ← Concepto Flow / Flujo
-│   ├── Etapa.md                ← Concepto Etapa
-│   ├── Activo.md               ← Concepto Activo
-│   ├── Plantilla.md            ← Concepto Plantilla / Template
-│   ├── FlowApp.md              ← Implementación del Flujo como aplicación
-│   └── Gestor de Prompts.md    ← (stub) gestión de prompts
 ├── 01-kit-diseño/              ← Artefactos operativos para diseñar flows
 │   ├── guia-diseño-flow.md     ← Decisiones arquitectónicas (5 pasos)
 │   ├── plantilla-flow.md       ← Template para crear un nuevo *-flow
 │   ├── checklist-flowificacion.md ← ¿Es un proceso candidato a flow?
-│   └── Elementos del Flow.md   ← Plantillas, directorios, nomenclatura
+│   ├── Elementos del Flow.md   ← Plantillas, directorios, nomenclatura
+│   └── patrones/               ← Patrones de implementación del Agent Harness
+│       ├── README.md           ← Índice y catálogo de patrones
+│       ├── plantilla-patron.md ← Estructura común de todo patrón
+│       ├── reparto-codigo-juicio.md   ← El agente juzga, el script calcula y verifica
+│       ├── resolucion-diferida.md     ← Marcar ahora, resolver en una pasada posterior
+│       ├── plantilla-autoinstruida.md ← Instrucciones embebidas en la Plantilla
+│       └── normas-obligatorias.md     ← (stub) norma + Gate que la comprueba
 ├── 02-catalogo/
 │   └── catalogo-flows.md       ← Directorio de flows (activos, en diseño, concepto)
 ├── 03-flow-app/                ← Arquitectura de la FlowApp (en construcción)
 │   ├── Stack Framework.md      ← Stack tecnológico (Temporal.ai, Agno, KDD-Engine)
 │   └── Patrones de Diseño.md   ← Patrones compartidos entre FlowApps
+├── specs/                      ← Especificaciones del método
+│   └── 00-conceptos/           ← Definiciones canónicas (notas Obsidian con aliases)
+│       ├── Flow.md             ← Concepto Flow / Flujo
+│       ├── Etapa.md            ← Concepto Etapa
+│       ├── Activo.md           ← Concepto Activo
+│       ├── Plantilla.md        ← Concepto Plantilla / Template
+│       ├── FlowApp.md          ← Implementación del Flujo como aplicación
+│       ├── Agent Harness.md    ← Elementos que implementan un Flow (agentes, contexto, skills)
+│       ├── Gate.md             ← Checkpoint que detiene el avance hasta verificar condiciones
+│       ├── Check.md            ← Verificación ejecutable (pass/fail) que corre en un Gate
+│       ├── Traza.md            ← Registro de una acción sobre un Activo
+│       └── Gestor de Prompts.md ← (stub) gestión de prompts
 ├── Temas pendientes.md         ← Backlog de dudas y decisiones abiertas
 ├── AGENTS.md                   ← Guía para agentes CLI (Codex, Claude Code)
 └── CLAUDE.md                   ← Este archivo
@@ -92,14 +108,14 @@ flow-method/                    ← Vault de Obsidian
 ### Jerarquía documental
 
 1. `00-intro/Manifesto.md` es la fuente de verdad de los principios — no contradecirlo
-2. `00-conceptos/` contiene las definiciones canónicas (Flow, Etapa, Activo...) — referenciar con wikilinks `[[Concepto]]`
+2. `specs/00-conceptos/` contiene las definiciones canónicas (Flow, Etapa, Activo, Gate, Check...) — referenciar con wikilinks `[[Concepto]]`
 3. `01-kit-diseño/` contiene las herramientas operativas — nuevos recursos van aquí
 4. `02-catalogo/catalogo-flows.md` es el registro maestro de flows — actualizar siempre que se defina un nuevo flow
 5. `Temas pendientes.md` es el backlog — abrir ítems aquí cuando algo requiera intervención humana
 
 ### Qué NO hacer
 
-- No crear archivos fuera de la estructura `NN-` sin justificación
+- No crear archivos fuera de la estructura `NN-` o de `specs/` sin justificación
 - No modificar `00-intro/Manifesto.md` sin revisión explícita del usuario
 - No dejar archivos temporales en el vault
 - No proponer cambios sin haber leído el manifiesto y la guía de diseño
