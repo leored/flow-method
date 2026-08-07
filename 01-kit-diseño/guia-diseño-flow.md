@@ -772,6 +772,23 @@ Mantener un `CHANGELOG.md`:
 
 ---
 
+## 5.4 ¿Qué debe estar en verde para avanzar?
+
+Un flow sin controles depende de que nadie se despiste. Cuatro preguntas mínimas:
+
+1. **¿Qué decisiones irreversibles hay?** Cada una es un [[Gate]] de salida, y cada gate necesita un documento que firmar.
+2. **¿Qué activo deriva de qué?** Ese grafo es el que permite detectar que un entregable quedó caducado porque cambió su fuente — o porque cambió la [[Plantilla]] con la que se generó.
+3. **¿Dónde tiende la IA a generalizar?** Ahí va un gate de entrada: exigir hechos concretos antes de producir. La autoevaluación no funciona; la investigación forzada sí.
+4. **¿Cómo queda trazado quién decidió qué?** Con la [[Firma]] en el frontmatter del documento; la prueba la da el commit.
+
+Dimensionamiento: **3-5 gates de salida por flow**. Más gates que etapas significa que los gates están haciendo el trabajo de las etapas.
+
+Todos comparten un solo primitivo —el [[Sello]], un hash guardado junto al contenido— y se declaran en `00-meta/gates.yml`. El catálogo completo son seis patrones, cada uno con su ficha y su ejemplo, en `patrones-control/00-patrones-de-control.md`.
+
+Empieza por uno o dos. Un flow no necesita los seis: necesita los que resuelven un fallo que ya ha ocurrido.
+
+---
+
 # Resumen: Checklist de Diseño
 
 Antes de implementar un flow, verifica:
@@ -812,6 +829,10 @@ Antes de implementar un flow, verifica:
 [ ] Estrategia de versionado definida
 [ ] Documentación mínima creada
 [ ] Proceso de mejora establecido
+[ ] Patrones de control elegidos (empezar por 1 o 2)
+[ ] Gates de paso identificados (3-5) con documento que firmar cada uno
+[ ] Grafo de derivación entre activos dibujado
+[ ] gates.default.yml escrito y versionado con el flow
 ```
 
 ---
