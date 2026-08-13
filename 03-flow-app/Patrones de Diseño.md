@@ -1,5 +1,9 @@
 
-Las [[FlowApp]] coinciden en muchos elementos que se abstraen como Patrones de Diseño. 
+Las [[FlowApp]] coinciden en muchos elementos que se abstraen como Patrones de Diseño. Estos patrones se encapsulan en componentes para poder reutilizarse y crear aplicaciones con rapidez.
+
+
+
+## Stepper
 
 
 ## Editor 

@@ -19,33 +19,64 @@ In the Dev Phase, we define assest such as:
 - Templates
 
 
-## Patrones de control
+## Categorías de Normas
 
-Catálogo en `01-kit-diseño/patrones-control/`. Decisiones abiertas del método:
+El patrón [[normas-obligatorias|Normas obligatorias]] arrancó anunciando varias categorías de norma dentro de un Flujo, pero solo quedó definida la de obligatorias. Falta cerrar el resto: ¿qué otras categorías hay, y qué implica cada una en cuanto a verificación?
 
-- **Granularidad del sello.** Hoy es a nivel de fichero: un cambio en cualquier
+
+## Sello de derivación
+
+Del patrón [[sello-de-derivacion|Sello de derivación]]:
+
+- **Granularidad.** Hoy el sello es de fichero completo: un cambio en cualquier
   sección de la fuente caduca todo lo que deriva de ella, aunque derive de otra
   sección. El sello por sección reduciría los falsos positivos a costa de
-  complicar el cálculo. ¿Merece la pena, o el ruido es tolerable con `warn`?
-- **Datos relevantes en el frontmatter.** El hash cubre solo el cuerpo, así que un
-  campo de configuración en la cabecera no caduca nada. Alternativas: vigilarlo
-  con predicado `frontmatter:` explícito, o bajar esos campos al cuerpo.
-- **Sello de proceso y versionado del método.** Si una plantilla nueva vuelve
-  obsoleto todo lo generado con la anterior, hace falta decidir qué cambio de
-  versión lo justifica. ¿Solo MAJOR? Sin criterio, cada retoque menor marca en
-  rojo todas las instancias vivas de todos los flows.
-- **Umbrales de `metric:`.** No hay historia suficiente en ningún flow para
-  calibrar. Empezar sin umbrales y acumular casos cerrados antes de fijar
-  ninguno.
-- **Implementación de referencia.** Falta decidir dónde vive el motor `flow-gates`:
-  script por flow, paquete compartido, o [[FlowApp]] desde el principio.
-- **Predicado `passed_if_any`.** Aparece en el ejemplo del ledger como vía
-  alternativa a `passed_if`. No está en el catálogo de nueve predicados: hay que
-  decidir si es un décimo, un modificador del gate, o se elimina.
+  complicar el cálculo. ¿Merece la pena, o el ruido es tolerable declarando la
+  arista como aviso?
+- **Qué se sella.** El hash cubre el cuerpo, no el front-matter, así que un campo
+  de configuración en la cabecera no caduca nada. Alternativas: vigilarlo con un
+  Check aparte, o bajar esos campos al cuerpo.
+- **Sello de proceso y versionado del método.** Si una [[Plantilla]] nueva vuelve
+  obsoleto todo lo generado con la anterior, falta decidir qué cambio de versión
+  lo justifica. ¿Solo MAJOR? Sin criterio, cada retoque menor marca en rojo todas
+  las instancias vivas de todos los flows.
 
-Al aplicar el catálogo a un flow concreto, dos trabajos por instancia:
 
-- **Grafo de derivación con su política `on_change`.** Es conocimiento de dominio,
-  no deducible del código. Se decide arista por arista.
-- **Dónde poner gates de entrada.** Dos o tres puntos por flow, en lo que la IA
-  tiende a generalizar. Aplicarlo en todas las skills lo convierte en trámite.
+## Checks cuantitativos
+
+Un [[Check]] que compara una magnitud contra un umbral —puntos abiertos,
+desviación respecto a un comparable, páginas sobre el límite— necesita que el
+umbral venga de algún sitio. Calibrarlo contra el histórico (percentil de los
+casos ya cerrados) exige historia que ningún flow tiene todavía.
+
+Decisión: empezar sin umbrales y acumular casos cerrados antes de fijar ninguno.
+Un umbral inventado produce falsos positivos, y unos pocos falsos positivos
+entrenan al equipo a ignorar el Gate entero.
+
+
+## Decisiones sin Activo
+
+[[Traza]] resuelve la trazabilidad de lo que vive en un Activo, y renuncia
+expresamente a ser un sistema de evidencias inmutable. Queda fuera el caso de la
+decisión que no tiene Activo al que engancharse: una excepción concedida en
+comité, una autorización temporal.
+
+Opciones: crear el Activo que falta (preferible, y suele ser la señal de que el
+flow no lo tiene previsto), o un registro incremental aparte. Lo segundo abre una
+segunda fuente de verdad, con el riesgo de que discrepe del front-matter.
+
+
+## Ejecutor de los Checks
+
+Falta decidir dónde vive el código que ejecuta los Checks: un script por flow, un
+paquete compartido entre flows, o directamente la [[FlowApp]]. Condiciona si un
+flow nuevo hereda los Checks o los reimplementa.
+
+
+## Evidencia de un Check
+
+Un [[Check]] produce veredicto y [[Traza]]. Abierto si además debe producir un
+**informe** —qué se comprobó, con qué comando, qué salió— como Activo propio.
+A favor: en consultoría el informe es parte del valor entregado, y responde a
+«¿cómo sabéis que esto cumple?». En contra: un informe por Check y por ejecución
+genera volumen que nadie lee.

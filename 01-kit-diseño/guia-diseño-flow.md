@@ -661,7 +661,9 @@ El humano debe:
 
 ---
 
-## 4.3 ¿Cuándo crear un script vs usar IA?
+## 4.3 ¿Script, IA, o las dos?
+
+La pregunta no siempre tiene respuesta única. Hay tres casos, y tratar el tercero como si fuera uno de los dos primeros es el origen habitual de activos que no se pueden reproducir ni auditar.
 
 ### Usar script cuando:
 - La tarea es determinista (misma entrada → misma salida)
@@ -675,16 +677,28 @@ El humano debe:
 - Necesitas adaptación al contexto
 - La creatividad añade valor
 
+### Repartir entre las dos cuando:
+- La tarea tiene una parte de criterio y una parte de cálculo o comprobación
+- El resultado debe ser reproducible pero depende de entradas cualitativas
+- Hay que verificar que lo que produjo la IA es real, no solo plausible
+
+Este tercer caso es el más frecuente en flows con entregables numéricos o referenciados, y tiene su propio patrón: [[reparto-codigo-juicio|Reparto código/juicio]] — el agente juzga, la herramienta calcula y verifica. Cuando las dos partes no ocurren en la misma acción sino en momentos distintos, aplica [[resolucion-diferida|Resolución diferida]].
+
 ### Ejemplo
 
-| Tarea | Script | IA |
-|-------|:------:|:--:|
-| Convertir MD a DOCX | ✅ | |
-| Calcular costes desde matriz | ✅ | |
-| Extraer texto de PDF | ✅ | |
-| Analizar requisitos de RFP | | ✅ |
-| Redactar propuesta técnica | | ✅ |
-| Diseñar arquitectura | | ✅ |
+| Tarea | Script | IA | Reparto |
+|-------|:------:|:--:|:-------:|
+| Convertir MD a DOCX | ✅ | | |
+| Calcular costes desde matriz | ✅ | | |
+| Extraer texto de PDF | ✅ | | |
+| Analizar requisitos de RFP | | ✅ | |
+| Redactar propuesta técnica | | ✅ | |
+| Diseñar arquitectura | | ✅ | |
+| Estimar el esfuerzo y calcular su coste | | | ✅ |
+| Valorar el encaje de una oportunidad | | | ✅ |
+| Respaldar afirmaciones con sus fuentes | | | ✅ |
+
+Fíjate en la diferencia entre la segunda fila y la séptima: con la matriz ya rellena, calcular costes es aritmética; estimar el esfuerzo que va en la matriz es criterio. La misma tarea cambia de columna según dónde pongas la frontera, y elegir bien esa frontera es de lo que trata el patrón.
 
 ---
 
@@ -776,16 +790,16 @@ Mantener un `CHANGELOG.md`:
 
 Un flow sin controles depende de que nadie se despiste. Cuatro preguntas mínimas:
 
-1. **¿Qué decisiones irreversibles hay?** Cada una es un [[Gate]] de salida, y cada gate necesita un documento que firmar.
-2. **¿Qué activo deriva de qué?** Ese grafo es el que permite detectar que un entregable quedó caducado porque cambió su fuente — o porque cambió la [[Plantilla]] con la que se generó.
-3. **¿Dónde tiende la IA a generalizar?** Ahí va un gate de entrada: exigir hechos concretos antes de producir. La autoevaluación no funciona; la investigación forzada sí.
-4. **¿Cómo queda trazado quién decidió qué?** Con la [[Firma]] en el frontmatter del documento; la prueba la da el commit.
+1. **¿Qué decisiones irreversibles hay?** Cada una es un [[Gate]], y cada Gate se compone de [[Check|Checks]]. Los que exigen aprobación necesitan un [[Activo]] que firmar.
+2. **¿Qué Activo deriva de qué?** Ese grafo es el que permite detectar que un entregable quedó caducado porque cambió su fuente, o porque cambió la [[Plantilla]] con la que se generó. Ver [[sello-de-derivacion|Sello de derivación]].
+3. **¿Hay un mismo identificador declarado en varios documentos?** Nada garantiza que coincidan, y el hash no lo detecta. Ver [[coherencia-referencial|Coherencia referencial]].
+4. **¿Dónde tiende el agente a generalizar?** Ahí se exigen hechos antes de dejar producir. Ver [[exigencia-de-hechos|Exigencia de hechos]].
 
-Dimensionamiento: **3-5 gates de salida por flow**. Más gates que etapas significa que los gates están haciendo el trabajo de las etapas.
+Dimensionamiento: **3-5 Gates por flow**. Más Gates que etapas significa que los Gates están haciendo el trabajo de las etapas.
 
-Todos comparten un solo primitivo —el [[Sello]], un hash guardado junto al contenido— y se declaran en `00-meta/gates.yml`. El catálogo completo son seis patrones, cada uno con su ficha y su ejemplo, en `patrones-control/00-patrones-de-control.md`.
+La trazabilidad de quién aprobó qué no necesita mecanismo aparte: vive en la [[Traza]] del propio Activo, y la prueba la da el commit.
 
-Empieza por uno o dos. Un flow no necesita los seis: necesita los que resuelven un fallo que ya ha ocurrido.
+Empieza por uno o dos patrones. Un flow no necesita todos: necesita los que resuelven un fallo que ya ha ocurrido. Catálogo completo en [[README|patrones/]].
 
 ---
 
@@ -820,7 +834,7 @@ Antes de implementar un flow, verifica:
 ## Automatización
 ```
 [ ] Identificado qué automatizar
-[ ] Separado IA vs scripts vs manual
+[ ] Decidido para cada tarea: script, IA, reparto de las dos, o manual
 [ ] Skills priorizados por valor/frecuencia
 ```
 
@@ -829,10 +843,10 @@ Antes de implementar un flow, verifica:
 [ ] Estrategia de versionado definida
 [ ] Documentación mínima creada
 [ ] Proceso de mejora establecido
-[ ] Patrones de control elegidos (empezar por 1 o 2)
-[ ] Gates de paso identificados (3-5) con documento que firmar cada uno
-[ ] Grafo de derivación entre activos dibujado
-[ ] gates.default.yml escrito y versionado con el flow
+[ ] Patrones elegidos (empezar por 1 o 2)
+[ ] Gates identificados (3-5), con sus Checks y quién firma los de aprobación
+[ ] Grafo de derivación entre Activos dibujado
+[ ] Cada norma declarada obligatoria tiene su Check asignado a un Gate
 ```
 
 ---
